@@ -1,0 +1,31 @@
+
+@model List<UserSearchPagination.Models.User>
+
+<form method="get">
+<input type="text" name="search" value="@ViewBag.Search" placeholder="Search by name"/>
+<button type="submit">Search</button>
+</form>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Position</th>
+</tr>
+
+@foreach(var u in Model)
+{
+<tr>
+<td>@u.Name</td>
+<td>@u.Age</td>
+<td>@u.Position</td>
+</tr>
+}
+</table>
+
+<div>
+@for(int i = 1; i <= ViewBag.TotalPages; i++)
+{
+<a asp-action="Index" asp-route-page="@i" asp-route-search="@ViewBag.Search">@i</a>
+}
+</div>
